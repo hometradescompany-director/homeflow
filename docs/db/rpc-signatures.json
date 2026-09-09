@@ -1,0 +1,45 @@
+[
+  {
+    "name": "public.atlas_outbox_payload_is_immutable",
+    "args": [],
+    "returns": "trigger language",
+    "securityDefiner": false,
+    "searchPath": "public",
+    "volatility": null
+  },
+  {
+    "name": "public.has_role",
+    "args": [
+      "_user_id uuid",
+      "_role app_role"
+    ],
+    "returns": "boolean language",
+    "securityDefiner": true,
+    "searchPath": "public",
+    "volatility": "stable"
+  },
+  {
+    "name": "public.protect_inbound_event_record",
+    "args": [],
+    "returns": "trigger language",
+    "securityDefiner": false,
+    "searchPath": "public",
+    "volatility": null
+  },
+  {
+    "name": "public.protect_webhook_receipt_record",
+    "args": [],
+    "returns": "trigger language",
+    "securityDefiner": false,
+    "searchPath": "public",
+    "volatility": null
+  },
+  {
+    "name": "public.update_updated_at_column",
+    "args": [],
+    "returns": "trigger as",
+    "securityDefiner": true,
+    "searchPath": "public",
+    "volatility": "stable"
+  }
+]

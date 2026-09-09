@@ -1,0 +1,1 @@
+drop policy if exists "Anyone can create a submission" on public.render_submissions;
