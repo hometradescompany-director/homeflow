@@ -1,0 +1,68 @@
+name: HomeFlow retained contract boundaries
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/retained-contract-boundaries.yml'
+      - 'src/__tests__/atlas-contract-drift.test.ts'
+      - 'src/__tests__/atlas-wire-shape-drift.test.ts'
+      - 'src/__tests__/atlas-forbidden-fields.test.ts'
+      - 'src/__tests__/atlas-room-observation-boundary.test.ts'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Record source and runner
+        shell: bash
+        run: |
+          mkdir -p retained-evidence
+          {
+            echo "workflow_url=https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "repository=${GITHUB_REPOSITORY}"
+            echo "tested_sha=$(git rev-parse HEAD)"
+            echo "runner_name=${RUNNER_NAME}"
+            echo "runner_os=${RUNNER_OS}"
+            echo "runner_arch=${RUNNER_ARCH}"
+            echo "node=$(node --version)"
+            echo "npm=$(npm --version)"
+          } | tee retained-evidence/run-metadata.txt
+
+      - name: Run retained commands
+        shell: bash
+        run: |
+          set +e
+          run_cmd() {
+            name="$1"; shift
+            printf '%s\n' "$*" > "retained-evidence/${name}.command.txt"
+            "$@" > "retained-evidence/${name}.log" 2>&1
+            code=$?
+            printf '%s\n' "$code" > "retained-evidence/${name}.exit-code.txt"
+            cat "retained-evidence/${name}.log"
+            return $code
+          }
+
+          failed=0
+          run_cmd contracts npm run ci:contracts || failed=1
+          run_cmd typecheck npx tsc --noEmit || failed=1
+          run_cmd build npm run build || failed=1
+          exit $failed
+
+      - name: Upload retained evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homeflow-contract-boundaries-${{ github.sha }}
+          path: retained-evidence/
+          retention-days: 90
