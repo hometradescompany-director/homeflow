@@ -18,11 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
+          bun-version: latest
 
       - name: Record source and runner
         shell: bash
@@ -35,9 +33,19 @@ jobs:
             echo "runner_name=${RUNNER_NAME}"
             echo "runner_os=${RUNNER_OS}"
             echo "runner_arch=${RUNNER_ARCH}"
-            echo "node=$(node --version)"
-            echo "npm=$(npm --version)"
+            echo "bun=$(bun --version)"
           } | tee retained-evidence/run-metadata.txt
+
+      - name: Install exact Bun lockfile
+        shell: bash
+        run: |
+          set +e
+          printf '%s\n' 'bun install --frozen-lockfile' > retained-evidence/install.command.txt
+          bun install --frozen-lockfile > retained-evidence/install.log 2>&1
+          code=$?
+          printf '%s\n' "$code" > retained-evidence/install.exit-code.txt
+          cat retained-evidence/install.log
+          exit $code
 
       - name: Run retained commands
         shell: bash
@@ -54,9 +62,9 @@ jobs:
           }
 
           failed=0
-          run_cmd contracts npm run ci:contracts || failed=1
-          run_cmd typecheck npx tsc --noEmit || failed=1
-          run_cmd build npm run build || failed=1
+          run_cmd contracts bun run ci:contracts || failed=1
+          run_cmd typecheck bunx tsc --noEmit || failed=1
+          run_cmd build bun run build || failed=1
           exit $failed
 
       - name: Upload retained evidence
