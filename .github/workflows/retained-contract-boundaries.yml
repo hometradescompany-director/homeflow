@@ -8,6 +8,12 @@ on:
       - 'src/__tests__/atlas-wire-shape-drift.test.ts'
       - 'src/__tests__/atlas-forbidden-fields.test.ts'
       - 'src/__tests__/atlas-room-observation-boundary.test.ts'
+      - 'src/routes/**'
+      - 'src/components/**'
+      - 'src/lib/**'
+      - 'src/contracts/**'
+      - 'package.json'
+      - 'bun.lock'
   workflow_dispatch:
 
 permissions:

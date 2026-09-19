@@ -11,6 +11,9 @@ export function SiteHeader() {
           <Link to="/how-it-works" className="hover:text-foreground transition-colors" activeProps={{ className: "text-foreground" }}>
             How it works
           </Link>
+          <a href="/#trade-partners" className="hover:text-foreground transition-colors">
+            For trades
+          </a>
           <Link to="/about" className="hover:text-foreground transition-colors" activeProps={{ className: "text-foreground" }}>
             About
           </Link>
