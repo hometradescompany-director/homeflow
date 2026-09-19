@@ -24,6 +24,9 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const tradePilotMailto =
+  "mailto:hello@hometradesco.com?subject=Founding%20Trade%20Partner%20Pilot&body=Business%3A%0ATrade%3A%0ATeam%20size%3A%0AWhere%20the%20quote%20process%20gets%20stuck%3A%0A";
+
 function Index() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -32,6 +35,7 @@ function Index() {
         <Hero />
         <ValueProps />
         <HowItWorksPreview />
+        <TradePartnerPilot />
         <FinalCta />
       </main>
       <SiteFooter />
@@ -145,6 +149,79 @@ function HowItWorksPreview() {
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.body}</p>
           </div>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function TradePartnerPilot() {
+  const steps = [
+    "Show us where enquiry-to-quote work currently burns time.",
+    "Run one real room through the HomeFlow journey together.",
+    "Fit the handoff to your existing quoting process instead of replacing it.",
+    "Measure whether clarity, time, or paid work actually moved.",
+  ];
+
+  return (
+    <section id="trade-partners" className="border-y border-border/60 bg-card/40 scroll-mt-24">
+      <div className="mx-auto max-w-6xl px-6 py-20 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] items-start">
+        <div>
+          <span className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs uppercase tracking-widest text-muted-foreground">
+            Founding trade partners
+          </span>
+          <h2 className="mt-5 font-serif text-4xl md:text-5xl text-foreground leading-tight">
+            Turn “what do you want?” into something a customer can see and a tradie can discuss.
+          </h2>
+          <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-2xl">
+            We are opening a small number of guided trade pilots around the working HomeFlow journey:
+            room context, evidence-bounded observations, renovation pathways, concept direction,
+            preliminary scope, and a shareable page.
+          </p>
+          <ol className="mt-8 space-y-4">
+            {steps.map((step, index) => (
+              <li key={step} className="flex gap-4">
+                <span className="font-serif text-2xl text-primary">{String(index + 1).padStart(2, "0")}</span>
+                <span className="pt-1 text-sm leading-relaxed text-muted-foreground">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <aside className="rounded-2xl border border-border bg-background p-7 shadow-lg shadow-primary/5">
+          <div className="text-xs uppercase tracking-widest text-muted-foreground">Early-adopter frame</div>
+          <div className="mt-3 font-serif text-4xl text-foreground">AUD 2,500</div>
+          <div className="mt-1 text-sm text-muted-foreground">per participating tradie</div>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            A bounded, human-guided implementation around one real trade workflow. Broader multi-staff
+            or multi-service implementations are scoped separately, with premium onboarding starting
+            at AUD 10,000.
+          </p>
+          <div className="mt-6 rounded-lg border border-border bg-muted/40 p-4">
+            <div className="text-sm font-medium text-foreground">The commercial test</div>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              We do not promise magical ROI. We baseline the current friction, run the pilot, and
+              measure what changed.
+            </p>
+          </div>
+          <div className="mt-6 flex flex-col gap-3">
+            <a
+              href={tradePilotMailto}
+              className="inline-flex justify-center rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
+              Apply for a founding pilot
+            </a>
+            <Link
+              to="/start"
+              className="inline-flex justify-center rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+            >
+              Run the customer walkthrough first
+            </Link>
+          </div>
+          <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
+            Concept outputs are planning aids, not engineering, architectural, statutory, or final
+            construction approval.
+          </p>
+        </aside>
       </div>
     </section>
   );
