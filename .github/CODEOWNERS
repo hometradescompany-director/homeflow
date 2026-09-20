@@ -1,0 +1,6 @@
+# HomeFlow ownership
+* @hometradescompany-director
+/src/lib/atlas/ @hometradescompany-director
+/src/contracts/ @hometradescompany-director
+/supabase/migrations/ @hometradescompany-director
+/.github/workflows/ @hometradescompany-director
