@@ -60,6 +60,40 @@ describe("room_observation crosses the boundary as an event", () => {
     expect(Object.keys(event)).not.toContain("subject_entity_type");
   });
 
+  it("keeps observation evidence separate from consent, authority and execution", async () => {
+    const { toAtlasEvent } = await import("@/lib/atlas/outbox.server");
+    const event = toAtlasEvent(
+      queuedRow({
+        observation_kind: "natural_light",
+        statement: "The room reads dim through the afternoon.",
+        basis: "Single street view frame.",
+        parent_entity_id: ELEMENT_ID,
+        parent_entity_type: "twin_element",
+        confidence: 0.6,
+      }) as never,
+    );
+
+    expect(event.name).toBe("home_flow.observation_recorded");
+
+    // An observation is evidence about the world, not an instruction from a
+    // principal. The Atlas-bound envelope must never silently acquire fields
+    // that could be interpreted as present-tense permission or execution.
+    for (const forbidden of [
+      "authority",
+      "authorization",
+      "authorisation",
+      "consent",
+      "permission",
+      "intent",
+      "execute",
+      "command",
+      "approved",
+    ]) {
+      expect(Object.keys(event)).not.toContain(forbidden);
+      expect(Object.keys(event.payload)).not.toContain(forbidden);
+    }
+  });
+
   it("never serialises a raw id, address, contact detail or photo path", async () => {
     const { toAtlasEvent } = await import("@/lib/atlas/outbox.server");
     const { validateOutboundEvent } = await import("@/lib/atlas/validate.server");
