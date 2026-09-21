@@ -68,9 +68,7 @@ jobs:
           }
 
           failed=0
-          run_cmd contracts bun run ci:contracts || failed=1
-          run_cmd typecheck bunx tsc --noEmit || failed=1
-          run_cmd build bun run build || failed=1
+          run_cmd bun_ci bun run ci || failed=1
           exit $failed
 
       - name: Upload retained evidence

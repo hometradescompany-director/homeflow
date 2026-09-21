@@ -21,7 +21,10 @@
     "db:audit-portal": "bun scripts/audit-portal-functions.mjs",
     "atlas:shapes": "bun scripts/snapshot-atlas-shapes.mjs",
     "atlas:diff-shapes": "bun scripts/snapshot-atlas-shapes.mjs --diff",
-    "ci:contracts": "vitest run src/__tests__/atlas-contract-drift.test.ts src/__tests__/atlas-wire-shape-drift.test.ts src/__tests__/atlas-forbidden-fields.test.ts src/__tests__/atlas-room-observation-boundary.test.ts"
+    "ci:contracts": "vitest run src/__tests__/atlas-contract-drift.test.ts src/__tests__/atlas-wire-shape-drift.test.ts src/__tests__/atlas-forbidden-fields.test.ts src/__tests__/atlas-room-observation-boundary.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run ci:contracts && bun run test && bun run typecheck && bun run build",
+    "ci": "bun run check"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.25.5",
