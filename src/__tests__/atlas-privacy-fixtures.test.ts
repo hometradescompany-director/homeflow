@@ -24,7 +24,7 @@ const SECRETS = {
   ownerId: OWNER,
   guestToken: "55555555-5555-5555-5555-555555555555",
   shareToken: "sh_9f2c8a1b4d6e",
-  email: "jarrod@hometradesco.com",
+  email: "operator@example.test",
   phone: "+61 400 123 456",
   notes: "Spare key is under the pot by the back door",
   storagePath: `${PROPERTY}/street_view/front-1.jpg`,
