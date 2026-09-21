@@ -129,7 +129,7 @@ describe("room_observation crosses the boundary as an event", () => {
       }) as never,
     );
     // Something later, careless, adds identity deeper in the body.
-    (event.payload as Record<string, unknown>)["context"] = { email: "jarrod@example.com" };
+    (event.payload as Record<string, unknown>)["context"] = { email: "operator@example.test" };
     const result = validateOutboundEvent(event);
     expect(result.ok).toBe(false);
   });

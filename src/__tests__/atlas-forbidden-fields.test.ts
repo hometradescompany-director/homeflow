@@ -22,11 +22,11 @@ const IDENTIFYING_ATTRIBUTES: Record<string, unknown> = {
   longitude: 152.9931,
   photo: "property-evidence/front.jpg",
   photo_url: "https://example.com/front.jpg",
-  owner: "Jarrod Cobb",
+  owner: "Example Owner",
   owner_id: "8c9d1f3a-1111-4222-8333-444455556666",
-  name: "Jarrod",
-  full_name: "Jarrod Cobb",
-  email: "jarrod@example.com",
+  name: "Example",
+  full_name: "Example Owner",
+  email: "operator@example.test",
   phone: "0400 111 222",
   property_id: "8c9d1f3a-1111-4222-8333-444455556666",
   user_id: "8c9d1f3a-1111-4222-8333-444455556666",
@@ -50,7 +50,7 @@ describe("Atlas request builders refuse identity", () => {
     for (const forbidden of FORBIDDEN_WIRE_FIELDS) {
       expect(Object.keys(built.request.metadata)).not.toContain(forbidden);
     }
-    for (const value of ["Grevillea", "jarrod@example.com", "0400", "front.jpg", "-27.4848"]) {
+    for (const value of ["Grevillea", "operator@example.test", "0400", "front.jpg", "-27.4848"]) {
       expect(wire).not.toContain(value);
     }
     // The descriptive, non-identifying detail is exactly what should survive.

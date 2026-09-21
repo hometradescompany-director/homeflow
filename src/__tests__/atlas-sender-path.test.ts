@@ -162,7 +162,7 @@ describe("Atlas sender path", () => {
 
   it("refuses to send a row that cannot be represented safely, and never marks it synced", async () => {
     atlas.publishEvent.mockResolvedValue({ ok: true, data: { event_id: EVENT, accepted: true, duplicate: false } });
-    const leaky = { ...queued, payload: { ...queued.payload, contact: "jarrod@hometradesco.com" } };
+    const leaky = { ...queued, payload: { ...queued.payload, contact: "operator@example.test" } };
     const client = withQueue(leaky);
     const { drainOutbox } = await import("@/lib/atlas/outbox.server");
     const result = await drainOutbox(client as never);
