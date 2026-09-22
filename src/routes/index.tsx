@@ -45,17 +45,18 @@ function Index() {
 
 function Hero() {
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-16 pb-24 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <section className="mx-auto max-w-6xl px-6 pt-14 pb-24 grid lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16 items-center">
       <div>
         <span className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs uppercase tracking-widest text-muted-foreground">
           Residential design, reimagined
         </span>
-        <h1 className="mt-6 font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.05] text-foreground">
-          Designing homes that finally feel right.
+        <h1 className="mt-6 font-serif text-5xl md:text-6xl lg:text-7xl leading-[0.98] tracking-[-0.035em] text-foreground">
+          See the home before you spend on the build.
         </h1>
         <p className="mt-6 text-lg text-muted-foreground max-w-xl leading-relaxed">
-          Better flow. Better living. Hometradesco pairs AI-assisted concept renders with
-          experienced trades thinking — so you can see your renovation before you spend on it.
+          HomeFlow turns a real room into an evidence-bounded design journey: observations,
+          renovation pathways, concept direction, preliminary scope, and a handoff your trades
+          can actually discuss.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
@@ -71,12 +72,14 @@ function Hero() {
             See how it works
           </Link>
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">
-          No commitment. Concept render in minutes, not weeks.
-        </p>
+        <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-muted-foreground">
+          <span>✓ Start from the room you actually have</span>
+          <span>✓ Keep assumptions visible</span>
+          <span>✓ Move toward quote-ready clarity</span>
+        </div>
       </div>
       <div className="relative">
-        <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-border shadow-2xl shadow-primary/10">
+        <div className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-border shadow-2xl shadow-primary/10">
           <img
             src={heroRoom}
             alt="Sunlit modern living room with warm sand tones"
@@ -84,10 +87,25 @@ function Hero() {
             height={1120}
             className="h-full w-full object-cover"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/35 via-transparent to-transparent" />
+          <div className="absolute left-5 top-5 rounded-full border border-white/30 bg-black/20 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur">
+            Room context
+          </div>
+          <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/20 bg-black/25 p-4 text-white backdrop-blur-md">
+            <div className="text-[10px] uppercase tracking-[0.16em] text-white/65">Design thread</div>
+            <div className="mt-2 grid grid-cols-4 gap-2">
+              {["Observe", "Explore", "Scope", "Share"].map((stage, index) => (
+                <div key={stage} className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">
+                  <div className="text-[9px] text-white/50">{String(index + 1).padStart(2, "0")}</div>
+                  <div className="mt-1 text-xs font-medium">{stage}</div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="absolute -bottom-6 -left-6 hidden md:block bg-card border border-border rounded-xl p-4 shadow-lg max-w-[220px]">
-          <div className="text-xs uppercase tracking-widest text-muted-foreground">Concept render</div>
-          <div className="mt-1 text-sm font-medium text-foreground">Generated in ~90 seconds</div>
+        <div className="absolute -bottom-6 -left-6 hidden md:block bg-card border border-border rounded-xl p-4 shadow-lg max-w-[235px]">
+          <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Evidence before fantasy</div>
+          <div className="mt-1 text-sm font-medium text-foreground">The visual is one stage in a longer decision trail.</div>
         </div>
       </div>
     </section>
@@ -97,16 +115,19 @@ function Hero() {
 function ValueProps() {
   const items = [
     {
-      title: "See it before you build it",
-      body: "AI-assisted concept renders translate your ideas into real visuals — fast, editable, and easy to share with your trades team.",
+      n: "01",
+      title: "Start with evidence",
+      body: "The room, the constraints, and the uncertainties stay visible. HomeFlow does not need to pretend every observation is a fact.",
     },
     {
-      title: "Designed around how you live",
-      body: "We focus on flow, function, and feel — not just finishes. Every space is shaped around your routines, light, and lifestyle.",
+      n: "02",
+      title: "Explore before committing",
+      body: "Compare renovation pathways and concept directions before money or demolition locks the project into one interpretation.",
     },
     {
-      title: "Backed by trades thinking",
-      body: "Renders are guided by what trades can actually build. No fantasy moodboards — concepts you can quote, plan, and execute.",
+      n: "03",
+      title: "Hand trades something useful",
+      body: "Turn visual intent into a preliminary scope and shareable project view that can support the real quoting conversation.",
     },
   ];
   return (
@@ -114,9 +135,10 @@ function ValueProps() {
       <div className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid md:grid-cols-3 gap-10">
           {items.map((it) => (
-            <div key={it.title}>
-              <h3 className="font-serif text-2xl text-foreground">{it.title}</h3>
-              <p className="mt-3 text-muted-foreground leading-relaxed">{it.body}</p>
+            <div key={it.title} className="rounded-2xl border border-border/70 bg-background/70 p-6">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-primary">{it.n}</div>
+              <h3 className="mt-3 font-serif text-2xl text-foreground">{it.title}</h3>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{it.body}</p>
             </div>
           ))}
         </div>
@@ -127,15 +149,15 @@ function ValueProps() {
 
 function HowItWorksPreview() {
   const steps = [
-    { n: "01", title: "Share your space", body: "Upload a photo and describe what isn't working." },
-    { n: "02", title: "See concepts", body: "Receive AI-generated renders shaped around your lifestyle." },
-    { n: "03", title: "Plan & quote", body: "Refine with our team and move toward an executable plan." },
+    { n: "01", title: "Share the room", body: "Upload the actual space and explain what is not working." },
+    { n: "02", title: "Build the design thread", body: "Separate observations, assumptions, pathways and concept direction so the project stays explainable." },
+    { n: "03", title: "Carry intent forward", body: "Move from visual direction into preliminary scope, sharing, and the trades conversation." },
   ];
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
       <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
-        <h2 className="font-serif text-4xl md:text-5xl text-foreground max-w-xl">
-          From photo to plan, in three steps.
+        <h2 className="font-serif text-4xl md:text-5xl text-foreground max-w-2xl">
+          The render is not the product. The decision trail is.
         </h2>
         <Link to="/how-it-works" className="text-sm text-primary hover:underline">
           Read the full process →
@@ -143,7 +165,7 @@ function HowItWorksPreview() {
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         {steps.map((s) => (
-          <div key={s.n} className="rounded-xl border border-border bg-card p-8">
+          <div key={s.n} className="group rounded-2xl border border-border bg-card p-8 transition-transform hover:-translate-y-1">
             <div className="font-serif text-3xl text-primary">{s.n}</div>
             <div className="mt-4 font-medium text-foreground">{s.title}</div>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.body}</p>
@@ -229,19 +251,22 @@ function TradePartnerPilot() {
 
 function FinalCta() {
   return (
-    <section className="mx-auto max-w-4xl px-6 py-20 text-center">
-      <h2 className="font-serif text-4xl md:text-5xl text-foreground">
-        Where thoughtful design meets everyday living.
-      </h2>
-      <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
-        Renovation guided by flow, function, and feel — built for the way people actually live.
-      </p>
-      <Link
-        to="/start"
-        className="mt-8 inline-flex items-center rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-      >
-        Start your concept render
-      </Link>
+    <section className="mx-auto max-w-5xl px-6 py-24">
+      <div className="rounded-[2rem] border border-border bg-foreground px-7 py-12 text-center text-background shadow-2xl md:px-14">
+        <div className="text-[10px] uppercase tracking-[0.18em] text-background/55">A clearer renovation before the expensive part begins</div>
+        <h2 className="mx-auto mt-4 max-w-3xl font-serif text-4xl md:text-5xl">
+          Give the idea enough structure that everyone can see the same project.
+        </h2>
+        <p className="mt-4 text-background/65 max-w-2xl mx-auto">
+          Start with the room, preserve the reasoning, and carry the design intent forward into the work.
+        </p>
+        <Link
+          to="/start"
+          className="mt-8 inline-flex items-center rounded-md bg-background px-6 py-3 text-sm font-medium text-foreground hover:bg-background/90 transition-colors"
+        >
+          Start with your room
+        </Link>
+      </div>
     </section>
   );
 }
