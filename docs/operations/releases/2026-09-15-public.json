@@ -1,0 +1,54 @@
+{
+  "product": "Home Flow AI",
+  "recorded_on": "2026-12-07",
+  "recorded_timezone": "Australia/Brisbane",
+  "environment": "production",
+  "public_url": "https://habitat-hacks.lovable.app",
+  "published_at": "2026-09-15T23:57:42Z",
+  "published_source": {
+    "provider": "Lovable",
+    "project_id": "bf557339-512f-4d4a-bd60-035578465ed6",
+    "commit": "63649da28e2900e454e43c5df2f01fc98ff2b4b9"
+  },
+  "evidence": {
+    "kind": "provider publish settings",
+    "project_url": "https://lovable.dev/projects/bf557339-512f-4d4a-bd60-035578465ed6",
+    "lookup_message_id": "umsg_01m96aw832fmasj2gmw0b9a7mg",
+    "lookup_tool": "publish_settings--get_publish_settings",
+    "publication_status": "published",
+    "audience": "public",
+    "source_history_entry": "Created repo under director",
+    "runtime_source_independently_verified": false
+  },
+  "sync_check": {
+    "github_repository": "hometradescompany-director/homeflow",
+    "github_branch": "main",
+    "github_source_head_before_record": "00a08971e3944c49f7476cd399c35ac1d1aae2f1",
+    "github_source_head_date": "2026-09-24T10:46:56Z",
+    "lovable_editor_head": "43be1b9d22c87e9442925352340764260b17f7f1",
+    "post_publication_editor_edits": [
+      {
+        "commit": "1ba22677cf045bf61e7b4332158178fec1f9d494",
+        "description": "Reconciled Lovable to repo"
+      },
+      {
+        "commit": "43be1b9d22c87e9442925352340764260b17f7f1",
+        "description": "Fixed outbox send loop halts"
+      }
+    ],
+    "publication_to_editor_changed_paths": 26,
+    "github_main_commits_since_2026_12_01_before_record": 0,
+    "github_releases_at_observation": 0,
+    "confirmed_github_editor_differences": [
+      "src/lib/atlas/client.server.ts",
+      "src/lib/atlas/outbox.server.ts",
+      "src/__tests__/atlas-outbound-activation.test.ts"
+    ],
+    "status": "drift confirmed"
+  },
+  "limitations": [
+    "Lovable publish settings identify the source version. The public application did not independently attest a commit.",
+    "GitHub did not resolve the published Lovable commit in this repository. The GitHub commit containing this record documents an existing release.",
+    "Original build checks, migration/configuration changes and prior rollback target were not established from the publication record."
+  ]
+}
